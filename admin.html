@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wakanow IT Helpdesk Admin Dashboard</title>
+  <style>
+    body {font-family: Arial; background:#f8f9fb; margin:0; padding:20px;}
+    h1 {text-align:center; color:#004b87;}
+    table {width:100%; border-collapse:collapse; margin-top:20px;}
+    th, td {border:1px solid #ddd; padding:10px; text-align:left;}
+    th {background:#004b87; color:#fff;}
+    tr:nth-child(even){background-color:#f2f2f2;}
+    button {padding:6px 10px; border:none; background:#ff6600; color:white; border-radius:5px; cursor:pointer;}
+    button:hover {background:#e65c00;}
+    .logout {float:right; background:#888;}
+  </style>
+</head>
+<body>
+  <script>
+    if (localStorage.getItem('isAdmin') !== 'true') {
+      alert('Access denied. Please login first.');
+      window.location.href = 'login.html';
+    }
+  </script>
+
+  <h1>Admin Dashboard</h1>
+  <button class="logout" onclick="logout()">Logout</button>
+
+  <table id="ticketTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Issue</th>
+        <th>Description</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    const tableBody = document.querySelector('#ticketTable tbody');
+    const tickets = JSON.parse(localStorage.getItem('tickets')) || [];
+
+    function renderTickets() {
+      tableBody.innerHTML = '';
+      tickets.forEach(ticket => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${ticket.id}</td>
+          <td>${ticket.name}</td>
+          <td>${ticket.department}</td>
+          <td>${ticket.issueType}</td>
+          <td>${ticket.description}</td>
+          <td>${ticket.priority}</td>
+          <td>${ticket.status}</td>
+          <td>
+            <button onclick="updateStatus(${ticket.id}, 'Resolved')">Resolve</button>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    function updateStatus(id, newStatus) {
+      const ticket = tickets.find(t => t.id === id);
+      if (ticket) {
+        ticket.status = newStatus;
+        localStorage.setItem('tickets', JSON.stringify(tickets));
+        renderTickets();
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('isAdmin');
+      window.location.href = 'login.html';
+    }
+
+    renderTickets();
+  </script>
+</body>
+</html>

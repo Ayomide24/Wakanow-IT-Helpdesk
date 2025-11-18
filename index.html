@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wakanow IT Support Helpdesk</title>
+  <style>
+    body {font-family: Arial; background:#f4f6f8; margin:0; padding:20px;}
+    h1 {text-align:center; color:#0077cc;}
+    form, table {max-width:600px; margin:20px auto; background:#fff; padding:20px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+    input, select, textarea, button {width:100%; margin:8px 0; padding:10px; border:1px solid #ccc; border-radius:6px;}
+    button {background:#0077cc; color:white; border:none;}
+    button:hover {background:#005fa3;}
+  </style>
+</head>
+<body>
+  <h1>Wakanow IT Support Helpdesk</h1>
+
+  <form id="ticketForm">
+    <h3>Submit a Support Ticket</h3>
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="text" id="department" placeholder="Department" required>
+    <select id="issueType" required>
+      <option value="">Select Issue Type</option>
+      <option>Network</option>
+      <option>Printer</option>
+      <option>Hardware</option>
+      <option>Software</option>
+      <option>System Access</option>
+    </select>
+    <textarea id="description" placeholder="Describe the problem..." required></textarea>
+    <select id="priority" required>
+      <option value="">Select Priority</option>
+      <option>Low</option>
+      <option>Medium</option>
+      <option>High</option>
+    </select>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('ticketForm');
+    let tickets = JSON.parse(localStorage.getItem('tickets')) || [];
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const ticket = {
+        id: Date.now(),
+        name: document.getElementById('name').value,
+        department: document.getElementById('department').value,
+        issueType: document.getElementById('issueType').value,
+        description: document.getElementById('description').value,
+        priority: document.getElementById('priority').value,
+        status: 'Pending'
+      };
+      tickets.push(ticket);
+      localStorage.setItem('tickets', JSON.stringify(tickets));
+      form.reset();
+      alert('✅ Ticket submitted successfully!');
+    });
+  </script>
+</body>
+</html>
